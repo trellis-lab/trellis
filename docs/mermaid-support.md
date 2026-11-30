@@ -96,6 +96,15 @@ Supported subset: **bold** (`**text**`), *italic* (`*text*`), and line breaks �
 
 Supported across every output format: SVG and PNG render true bold/italic; `drawio` export sets `html=1` with `<b>`/`<i>` markup; `ascii` output and the `html` inspector's node/edge data show the plain text with styling stripped.
 
+### Emoji
+
+Emoji work in node and edge labels, including multi-code-point sequences such as ZWJ families, skin-tone modifiers, flags, and keycaps. Each emoji is sized as one glyph, so labels with emoji keep their layout. SVG output relies on the viewer's emoji font. PNG output embeds Noto Color Emoji, so emoji render in colour on every host instead of as placeholder boxes.
+
+```
+flowchart LR
+    start(["🚀 Start"]) -- "✅ valid" --> ship["📦 Ship to 🇩🇪"]
+```
+
 ### Limitations
 
 These are parsed but **ignored** — they don't error, but they have no visual effect:
@@ -111,6 +120,16 @@ Also not yet supported (on the roadmap):
 - **Mindmap diagrams** — markdown labels are supported in the underlying model and expected to extend here without rework.
 
 > Trellis controls colour and appearance through [themes](cli#themes) and config, not inline Mermaid `style`/`classDef` directives.
+
+---
+
+## Entity-relationship support
+
+Entities render with their attributes as a Mermaid-style table: a bold name header, then one row per attribute split into type, name, keys and comment columns. A column appears only when at least one attribute of that entity uses it. Composite keys are shown joined, for example `PK,FK`. An entity with no attributes is a plain box with its name centred.
+
+The layout is set with `er_attribute_layout` in the CLI config (`Table` or `Text`), or the `trellis.er.attributeLayout` setting in the VS Code extension. `Text` keeps the one-line-per-attribute rendering from earlier releases.
+
+> **Upgrade note.** `Table` is the default, so existing ER diagrams look different after this change. Set `er_attribute_layout = "Text"` to keep the previous look.
 
 ---
 
@@ -171,6 +190,25 @@ C4Container
 
 > **Argument order:** `ContainerApp` and `ContainerFrontend` take their arguments in the same order as every other container — `(alias, label, technology, description)`. Earlier versions read description before technology, so diagrams with three or more arguments may now show these values swapped back into the right place.
 
+### Focus the business core with `focus`
+
+`%% trellis focus` marks the C4 element or boundary below it as the business core. Trellis then lays the diagram out in concentric regions: the focused core in the centre, auxiliary in-scope nodes (databases, queues) around it, external nodes and frontends or gateways next, and actors on the outside. Empty regions take no space.
+
+```
+C4Container
+    %% trellis focus
+    System_Boundary(sb, "Order Platform") {
+        %% trellis focus
+        Container(api, "Order API", "Go", "Core business logic")
+        ContainerDb(db, "Orders DB", "PostgreSQL", "Order records")
+    }
+    Person(customer, "Customer", "Places orders")
+    Rel(customer, api, "Places orders")
+    Rel(api, db, "Reads and writes")
+```
+
+`focus` takes no argument and can be repeated to focus several targets. It only applies to C4 diagrams. Region-based placement is chosen automatically when a diagram has a `focus` command; to force it, or to turn it off, set `c4_diagram` under `[placement]` in the config (see [Configuration](cli#configuration)).
+
 ### Generic boundaries
 
 Use `Boundary(alias, label, type)` to create a custom-typed boundary. The type text appears below the boundary label, and Trellis renders the boundary with a dashed stroke (configurable via `c4_boundary_dashed` in the [configuration](cli#configuration)):
@@ -213,4 +251,4 @@ Only these prefixes are allowed — downloads from arbitrary hosts/paths are blo
 
 ## Trellis commands
 
-On top of standard Mermaid syntax, Trellis also reads `%% trellis <command> <argument>` comments — plain comments to every other renderer, so output stays 100% Mermaid-compatible. Full command reference (currently: `tag`, `c4role`) and how to get an AI agent to use them: [Prompting Your AI Agent](ai-agents).
+On top of standard Mermaid syntax, Trellis also reads `%% trellis <command> <argument>` comments — plain comments to every other renderer, so output stays 100% Mermaid-compatible. Full command reference (currently: `tag`, `c4role`, `focus`) and how to get an AI agent to use them: [Prompting Your AI Agent](ai-agents).

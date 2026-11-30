@@ -48,7 +48,7 @@ prefix — always use the full `trellis-architect:` form).
 | `ta:refine-expectations` | Interview → `01-expectations/expectations.md` + system context diagram |
 | `ta:define-requirements` | FR/NFR → `02-requirements/requirements.md` |
 | `ta:design-ideas` | 2–4 candidate architectures → `03-design-ideas/design-ideas.md` |
-| `ta:select-design` | Weighted comparison / hybrid → `04-selected-design/selected-design.md` + ADRs |
+| `ta:select-design` | Weighted comparison / hybrid → `04-selected-design/selected-design.md` + ADRs + key-scenario sequences (Trellis Flow-ready) |
 | `ta:risk-analysis` | SWIFT review → `05-risk-analysis/risk-analysis.md`, feeds mitigations back into the design |
 | `ta:documentation` | Assemble `06-final/architecture.md`, render PDF via `trellis-pandoc` |
 | `ta:export` | Render any diagram to png/svg/html/drawio |

@@ -43,6 +43,24 @@ C4Component
 
 **Figure fig-0X.** <Container> components.
 
+## Key scenarios
+
+<2–5 scenarios picked by the user. Participant ids = aliases of the C4
+diagram the scenario is built on, labels = its labels, every call backed by a
+`Rel` — see shared/c4-cheatsheet.md §Sequence diagrams.>
+
+### <Scenario name>
+
+Built on: fig-0X (<diagram>). Covers: [FR-0X](../02-requirements/requirements.md#fr-0x).
+
+```mermaid
+sequenceDiagram
+  actor <person alias> as <Person label>
+  participant <alias> as <Container label>
+```
+
+**Figure fig-0X.** <Scenario name> — runtime sequence.
+
 ## Raw notes
 
 **Q:** <question>
