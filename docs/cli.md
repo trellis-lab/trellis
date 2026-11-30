@@ -230,7 +230,7 @@ Editable `.mxfile` you can open directly in [draw.io](https://draw.io), Confluen
 
 - **Flowchart** — nodes as draw.io shapes with orthogonal routed edges
 - **Class diagram** — UML containers with typed relationship arrows
-- **ER diagram** — table stencils with crow's-foot notation
+- **ER diagram** — table stencils with crow's-foot notation, following the `er_attribute_layout` setting
 - **C4 diagram** — C4-styled shapes, colours, and boundary containers
 
 ---
@@ -279,8 +279,17 @@ c4_gap_y = 80.0
 # C4 boundary stroke style: dashed (true, default) or solid (false)
 c4_boundary_dashed = true
 
+# ER entity attribute layout: Table (default, Mermaid-style type | name | keys | comment
+# grid) or Text (one plain line per attribute)
+er_attribute_layout = "Table"
+
 # Markdown label wrapping width in pixels (default: 200.0; 0.0 disables)
 markdown_wrap_width = 200.0
+
+# C4 layout algorithm: Auto (default), Default, or Regions.
+# Auto switches to Regions only when the diagram has a %% trellis focus command.
+[placement]
+c4_diagram = "Auto"
 
 # Anonymous usage ping — set to false to opt out (default: true)
 telemetry = true

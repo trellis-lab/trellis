@@ -11,6 +11,16 @@ All bundled dependencies use permissive or weak-copyleft licenses
 Generated with `cargo-license` from the workspace dependency tree.
 Trellis' own crates, internal test crates, development and build dependencies are excluded.
 
+## Bundled fonts
+
+Embedded in the CLI binary and Docker images for PNG rendering; the editor
+extensions ship the emoji font as a separate file alongside its licence.
+
+| Font | Version | License | Copyright | Source |
+|---|---|---|---|---|
+| DejaVu Sans | 2.35 | Bitstream Vera License + Arev Fonts License (DejaVu changes public domain) | © 2003 Bitstream, Inc.; © 2006 Tavmjong Bah | [https://dejavu-fonts.github.io](https://dejavu-fonts.github.io) |
+| Noto Color Emoji (COLRv1) | 2.057 | SIL Open Font License 1.1 | © 2022 Google Inc. | [https://github.com/googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji) |
+
 ## Summary by license
 
 | License | Crates |

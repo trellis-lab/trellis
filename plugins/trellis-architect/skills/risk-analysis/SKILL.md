@@ -28,6 +28,10 @@ Require `approvals.select-design.approved: true`. Otherwise point at
    compromised / grows 10x*. Not every guide-word produces a risk for every
    element — skip combinations that are clearly not credible rather than
    padding the table.
+   Then walk each key scenario sequence in the same document step by step,
+   applying the guide-words to each call (*the call to X fails / is slow /
+   times out / is retried*). Interaction risks such as timeouts, partial
+   failures and retries show up here, not in the element walk.
 
 2. **Per risk row** (`R-xx`): what-if question, cause, consequence,
    severity × likelihood (ask the user to weigh in on judgment calls — this
@@ -38,7 +42,11 @@ Require `approvals.select-design.approved: true`. Otherwise point at
 
 3. **Architectural mitigations**: for each risk whose mitigation type is
    "architectural change," update `04-selected-design/selected-design.md`
-   (diagram and/or text) to reflect it, then:
+   (diagram and/or text) to reflect it. If the change touches an element or
+   `Rel` a key scenario uses, update that sequence in the same edit; new
+   failure handling (retry, fallback, circuit breaker) usually belongs in the
+   sequence as an `alt`/`opt` block. Re-check participants and `Rel`s per
+   `c4-cheatsheet.md` §Sequence diagrams. Then:
    - `ta:adr new` with context = the risk id, unless the mitigation reverses
      an already-accepted decision — in that case `ta:adr supersede` on the
      ADR being reversed instead.

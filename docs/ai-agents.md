@@ -18,7 +18,7 @@ A Trellis command is a comment placed directly above the statement it applies to
 %% trellis <command> <argument>
 ```
 
-Every other Mermaid renderer sees a plain comment and ignores it — a diagram using Trellis commands still renders correctly (minus the extra behavior) anywhere else. This section grows as new commands ship; today there are two.
+Every other Mermaid renderer sees a plain comment and ignores it — a diagram using Trellis commands still renders correctly (minus the extra behavior) anywhere else. This section grows as new commands ship; today there are three.
 
 ### `tag`
 
@@ -47,6 +47,19 @@ Container(web, "Web App", "React", "Customer UI")
 ```
 
 Draws the plain C4 `Container` or `Container_Ext` below it with a Trellis custom shape. Roles: `app`, `frontend`, `gateway`, `folder`, `bucket`. Other renderers still show a standard container, so prefer this over the Trellis-only `ContainerFrontend`-style keywords when the diagram must stay portable. See [Custom container shapes](mermaid-support#custom-container-shapes-with-c4role).
+
+### `focus`
+
+```
+%% trellis focus
+System_Boundary(sb, "Order Platform") {
+    %% trellis focus
+    Container(api, "Order API", "Go", "Core business logic")
+    ContainerDb(db, "Orders DB", "PostgreSQL", "Order records")
+}
+```
+
+Marks the C4 element or boundary below as the business core. Takes no argument. Focused elements are placed in the centre of the diagram, with auxiliary in-scope nodes around them, then external nodes and frontends or gateways, and actors on the outside. Use it on the one or few elements the diagram is about. A `focus` line with an argument is invalid, and a `focus` placed above a `Rel` line is discarded. Outside C4 diagrams it has no effect and produces a warning in `trellis validate`.
 
 ---
 

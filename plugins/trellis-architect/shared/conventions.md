@@ -8,9 +8,19 @@ the start of any phase skill.
 - Mermaid only. Prefer C4 for architecture: `C4Context` in expectations,
   `C4Container` from design-ideas onward, `C4Component` when a container's
   internals need detail in select-design or documentation.
-- Use Trellis-specific container shapes (`ContainerFrontend`, `ContainerApp`,
-  `ContainerFolder`, `ContainerGateway`, `ContainerBucket`, each with an `_Ext`
-  variant) whenever an element's role matches one. See `c4-cheatsheet.md`.
+- When a container's role matches one, give it a role shape with a
+  `%% trellis c4role <role>` line (`frontend`, `app`, `folder`, `gateway`,
+  `bucket`) directly above a plain `Container(...)` / `Container_Ext(...)`.
+  Never write the keyword forms (`ContainerFrontend`, `ContainerBucket`, …, or
+  their `_Ext` variants): standard Mermaid can't parse them. Rewrite any you
+  find. See `c4-cheatsheet.md`.
+- Key scenarios are `sequenceDiagram`s built on one C4 diagram, so Trellis
+  Flow can play them on it: participant id = the exact C4 alias, label = the
+  C4 label, one C4 level per sequence, and every call has a matching `Rel`.
+  A call with no `Rel` means either add the `Rel` or raise it as a design gap.
+  Whenever a C4 diagram changes (aliases, elements, `Rel`s), update the
+  sequences built on it in the same edit. Rules and example:
+  `c4-cheatsheet.md` §Sequence diagrams.
 - Every diagram gets a caption and a stable id: `**Figure fig-XX.** <caption>`
   directly below the closing ` ``` `. Never renumber an existing `fig-xx` — new
   diagrams take the next number even if an earlier one is removed.

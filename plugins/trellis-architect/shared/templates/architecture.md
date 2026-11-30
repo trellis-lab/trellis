@@ -37,6 +37,22 @@ C4Container
 
 **Figure fig-0X.** Selected design containers.
 
+## Runtime View
+
+<key scenarios from 04-selected-design/selected-design.md, copied as they are.
+Always live mermaid blocks (never replaced by images) so Trellis Flow can
+play them on the C4 diagrams above.>
+
+### <Scenario name>
+
+Built on: fig-0X. Covers: <FR ids>.
+
+```mermaid
+sequenceDiagram
+```
+
+**Figure fig-0X.** <Scenario name> — runtime sequence.
+
 # Decision Register
 
 | ADR | Title | Status |

@@ -52,7 +52,9 @@ The preview supports interactive pan and zoom:
 - **Pan:** Click and drag to pan around the diagram.
 - **Fit to view:** When you open the preview, the diagram automatically scales to fit the entire viewport. Double-click to cycle through zoom modes: fit-page → fit-width → actual size.
 
-The preview re-renders sharply as you zoom in for fine details. When you select a node, the preview smoothly pans to keep it centered in view.
+The preview re-renders sharply as you zoom in for fine details, reusing the existing layout instead of laying the diagram out again. When you select a node, the preview smoothly pans to keep it centered in view.
+
+Rendering runs in the background, so pan, zoom and the loading spinner stay responsive while a large diagram is laid out. An edit made during a render cancels the outdated result.
 
 ### Unsupported diagram types
 
@@ -126,6 +128,9 @@ Configure under **Settings → Extensions → Trellis**:
 | Cell Size | `40` | Grid cell size in pixels (internal grid resolution) |
 | C4 Gap X | `120` | Horizontal spacing between C4 element nodes in the same row, in pixels |
 | C4 Gap Y | `80` | Vertical spacing between C4 rows and sections, in pixels |
+| `trellis.c4.placement` | `Auto` | C4 placement algorithm: `Default` (row-flow), `Regions` (business core in the centre, rings around it), or `Auto` (`Regions` only when a `%% trellis focus` command is present) |
+| `trellis.er.attributeLayout` | `Table` | How ER entities show attributes: `Table` (Mermaid-style columns for type, name, keys and comment) or `Text` (one plain line per attribute) |
+| `trellis.preview.updateDelay` | `1000` | Milliseconds to wait after the last keystroke before re-rendering the preview; each keystroke restarts the wait (`0` = render on every change) |
 | Show Grid | `false` | Display the background grid |
 | HTML Orientation | `Landscape` | Inspector panel layout in HTML export: `Landscape` or `Portrait` |
 

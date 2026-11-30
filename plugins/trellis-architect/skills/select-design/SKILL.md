@@ -51,8 +51,29 @@ Require `approvals.design-ideas.approved: true`. Otherwise point at
    need detail at this stage (skip components with no interesting internal
    structure yet — that can wait for `ta:documentation` or stay implicit).
 
-5. **Gate**: user approval here means accepting the ADRs, not just liking the
-   diagram — say so explicitly when asking. On approval:
+5. **Draw the key scenarios** as `sequenceDiagram`s, following
+   `c4-cheatsheet.md` §Sequence diagrams:
+   - Propose 2–5 scenarios from the highest-weighted functional requirements
+     (plus one failure/edge path if a Must-level NFR depends on one). Ask the
+     user to pick via `AskUserQuestion` with `multiSelect: true`. Don't add
+     scenarios nobody asked for.
+   - One sequence per scenario under "Key scenarios", each with its own
+     `fig-xx` and a "Covers:" line linking the requirement ids it covers
+     (`[FR-03](../02-requirements/requirements.md#fr-03)`).
+   - Build each one on the selected `C4Container` diagram (or on one
+     `C4Component` diagram for a scenario inside a container). Participant
+     ids = that diagram's aliases, labels = its labels.
+   - **Cross-check before the gate**: every participant is an element of that
+     diagram, and every call has a matching `Rel`. If a call has no `Rel`,
+     ask the user whether to add the `Rel` to the C4 diagram or treat it as a
+     design gap. Record gaps in Raw notes as open questions.
+   - Tell the user they can play each scenario in VS Code with Trellis Flow
+     (licensed feature; source = the project folder). Its Validation pane
+     should show no problems.
+
+6. **Gate**: user approval here means accepting the ADRs and the key
+   scenarios, not just liking the diagrams — say so explicitly when asking.
+   On approval:
    - Flip all ADRs created in this phase from `proposed` to `accepted`.
    - `approvals.select-design: {approved: true, date: <today>}`.
    - `phase: risk-analysis`.
@@ -63,3 +84,6 @@ Require `approvals.design-ideas.approved: true`. Otherwise point at
 - If the user changes their mind about a choice already recorded as an
   accepted ADR mid-phase, that's a supersession (`ta:adr supersede`), not an
   edit — even within the same phase, before the phase gate closes.
+- If the container/component diagrams change after the scenarios are drawn
+  (renamed alias, removed element, changed `Rel`), update the affected
+  sequences in the same edit and re-run the step 5 cross-check.

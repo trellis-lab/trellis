@@ -16,6 +16,13 @@ Read `../../shared/conventions.md` §Rendering first.
 
 1. **Identify the diagram**: by `fig-xx` id or by file + position. Extract the
    Mermaid source from its fenced block.
+   - **Sequence diagrams (`sequenceDiagram`) can't be exported here.** Trellis
+     has no layout for them: `trellis render` rejects them ("diagrams are not
+     rendered by Trellis"), and Draw.io isn't possible at all. Tell the user
+     and point at the VS Code extension instead: its preview renders them
+     with Mermaid.js, and its PNG/SVG/HTML export works for them (same
+     license rules as other diagrams). The PDF doesn't need an export, since
+     the pandoc filter renders them with `mmdc`. Stop here for that diagram.
 
 2. **Identify the target format.** If not given, ask, using this guide (also
    in conventions.md and the MCP `output_format_guide` prompt when available):

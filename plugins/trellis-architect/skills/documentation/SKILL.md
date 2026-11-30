@@ -32,6 +32,13 @@ Require `approvals.risk-analysis.approved: true`. Otherwise point at
      them inline).
    - Architecture — from `04-selected-design/selected-design.md`, all
      diagrams.
+   - Runtime View — the key scenario sequences from
+     `04-selected-design/selected-design.md`, copied as they are (same
+     `fig-xx`, same "Built on" / "Covers" lines). Before copying, run the
+     cross-check from `c4-cheatsheet.md` §Sequence diagrams against the C4
+     diagrams in this document. A mismatch means the earlier phase edit
+     missed a sequence: fix it in `04-selected-design/selected-design.md`
+     (see Notes on changing approved content), not only here.
    - Decision Register — run `ta:adr list`'s table generation and embed it
      directly; include full text of every `accepted` ADR as an appendix, in
      id order. Proposed or superseded ADRs are listed in the register (with
@@ -52,6 +59,13 @@ Require `approvals.risk-analysis.approved: true`. Otherwise point at
    - Diagrams the user doesn't polish stay as `mermaid` blocks — the pandoc
      Lua filter renders them to PNG automatically at PDF time; no
      manual export needed for those.
+   - Sequence diagrams are never offered for polish and always stay live
+     `mermaid` blocks. Draw.io export needs Trellis layout, which sequences
+     don't have, and Trellis Flow can only play live blocks. The pandoc filter
+     renders them with `mmdc`, which the `trellis-pandoc` image includes.
+   - Polishing a C4 diagram that sequences are built on is fine: Flow still
+     finds the live diagram in `04-selected-design/selected-design.md` when
+     the project folder is the source. Tell the user that.
    - Track which figures were replaced with images vs. left as `mermaid` so
      the report in step 4 can list both.
 
